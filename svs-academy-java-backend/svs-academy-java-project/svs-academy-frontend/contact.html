@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | SVS Academy</title>
+<meta name="description" content="Get in touch with SVS Academy — phone, email, WhatsApp and location.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo"><span class="logo-badge">SV</span> SVS Academy</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Student Login</a></li>
+      <li><a href="signup.html" class="btn btn-primary" style="padding:8px 18px;">Sign Up</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <button class="hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" style="padding:60px 5%;">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you. Reach out for admissions, demo classes or any queries.</p>
+  </section>
+  <section>
+    <div class="grid grid-2 container">
+      <div class="form-box">
+        <h3>Send us a message</h3>
+        <form id="contactForm">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+          <label for="course">Course Interested</label>
+          <input type="text" id="course" name="course" placeholder="e.g. CBSE Class 8, IIT-JEE Foundation">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <button type="submit" class="btn btn-primary btn-block mt-20">Send Message</button>
+          <p id="contactMsg" class="form-msg alert" style="display:none;margin-top:14px;"></p>
+        </form>
+      </div>
+      <div>
+        <div class="card">
+          <h3>📍 Visit Us</h3>
+          <p class="muted">SVS Academy, 89, Rd Number 9, ECIL, Nagarjuna Nagar Colony, Kushaiguda, Secunderabad, Telangana – 500062</p>
+          <h3 class="mt-20">📞 Call / WhatsApp</h3>
+          <p class="muted">+91 99123 48777</p>
+          <h3 class="mt-20">✉️ Email</h3>
+          <p class="muted">kunindpilli@gmail.com</p>
+          <a href="https://wa.me/919912348777" target="_blank" class="btn btn-whatsapp btn-block mt-20">Chat on WhatsApp</a>
+        </div>
+        <div class="card mt-20" style="padding:0;overflow:hidden;">
+          <iframe
+            title="SVS Academy location on Google Maps"
+            src="https://www.google.com/maps?q=Hyderabad,Telangana&output=embed"
+            width="100%" height="260" style="border:0;display:block;" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-alt">
+    <div class="section-title"><h2>Frequently Asked <span>Questions</span></h2></div>
+    <div class="container" style="max-width:760px;">
+      <div class="faq-item">
+        <div class="faq-q">How do I enroll my child? <span class="arrow">▾</span></div>
+        <div class="faq-a">You can enroll by visiting or calling/WhatsApp us to book a free demo class first.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are online classes recorded? <span class="arrow">▾</span></div>
+        <div class="faq-a">Yes, all online classes are recorded and available on the Student Dashboard for revision anytime.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What payment methods do you accept? <span class="arrow">▾</span></div>
+        <div class="faq-a">We accept UPI, Debit/Credit Cards and Net Banking through our secure payment gateway.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a sibling discount? <span class="arrow">▾</span></div>
+        <div class="faq-a">Yes, we offer a 10% discount on tuition fees for siblings, plus an early enrollment discount.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<a href="https://wa.me/919912348777" class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank">💬</a>
+<footer>
+  <div class="footer-grid">
+    <div><h4>SVS Academy</h4><p>Learn. Grow. Succeed.</p></div>
+    <div><h4>Quick Links</h4><p><a href="courses.html">Courses</a></p></div>
+    <div><h4>Contact</h4><p>📞 +91 99123 48777</p><p>✉️ kunindpilli@gmail.com</p><p>📍 89, Rd Number 9, ECIL, Nagarjuna Nagar Colony, Kushaiguda, Secunderabad, Telangana – 500062</p></div>
+    <div><h4>Login</h4><p><a href="login.html">Student Login</a></p></div>
+  </div>
+  <div class="footer-bottom">© 2026 SVS Academy. All rights reserved.</div>
+</footer>
+<script src="js/api-config.js"></script>
+<script src="js/script.js"></script>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const msgEl = document.getElementById('contactMsg');
+    const data = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      course: document.getElementById('course').value.trim()
+      // Note: the "message" and "email" fields aren't in the current Inquiry
+      // table yet - ask if you'd like those columns added to the backend.
+    };
+    try {
+      await api('/public/inquiries', { auth: false, method: 'POST', body: data });
+      msgEl.textContent = "Thanks! Your message has been sent. We'll contact you shortly.";
+      msgEl.style.display = 'block';
+      msgEl.style.color = '#1aa34a';
+      this.reset();
+    } catch (err) {
+      msgEl.textContent = "Something went wrong. Please call/WhatsApp us instead.";
+      msgEl.style.display = 'block';
+      msgEl.style.color = '#d33';
+      console.error(err);
+    }
+  });
+</script>
+</body>
+</html>

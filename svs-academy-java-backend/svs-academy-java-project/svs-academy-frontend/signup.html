@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Sign Up | SVS Academy</title>
+<meta name="description" content="Create your SVS Academy student account to access live classes and recorded sessions.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .signup-wrap {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--blue-900), var(--blue-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .signup-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  }
+  .signup-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--blue-700);
+    text-decoration: none;
+  }
+  .signup-logo .logo-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--blue-600);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .signup-card h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+  }
+  .signup-card .sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: .92rem;
+    margin-bottom: 28px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 480px) {
+    .signup-card { padding: 28px 18px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  .input-group {
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .input-group .icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+  .input-group input,
+  .input-group select {
+    padding-left: 38px;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: var(--text-muted);
+    font-size: .85rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .already {
+    text-align: center;
+    font-size: .9rem;
+    color: var(--text-muted);
+    margin-top: 18px;
+  }
+  .already a { font-weight: 600; }
+  .success-box {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .success-box .big-icon { font-size: 3.5rem; margin-bottom: 12px; }
+  .success-box h3 { color: #1aa34a; margin-bottom: 8px; }
+  .strength-bar {
+    height: 5px;
+    border-radius: 4px;
+    margin-top: 6px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .strength-fill {
+    height: 100%;
+    border-radius: 4px;
+    width: 0%;
+    transition: width .3s, background .3s;
+  }
+  .strength-label {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  #signupMsg {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: .9rem;
+    margin-top: 14px;
+    display: none;
+  }
+  #signupMsg.error { background: #fff0f0; color: #d33; }
+  #signupMsg.success { background: #f0fff5; color: #1aa34a; }
+  .req {
+    color: #d33;
+    margin-left: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="signup-wrap">
+  <div class="signup-card">
+
+    <a href="index.html" class="signup-logo">
+      <span class="logo-badge">SV</span> SVS Academy
+    </a>
+
+    <!-- SIGNUP FORM -->
+    <div id="formSection">
+      <h2>Create Student Account</h2>
+      <p class="sub">Join SVS Academy to access live classes &amp; recordings</p>
+
+      <form id="signupForm" autocomplete="off">
+
+        <div class="form-row">
+          <div>
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="icon">👤</span>
+              <input type="text" id="firstName" placeholder="First name" required>
+            </div>
+          </div>
+          <div>
+            <label for="lastName">Last Name <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="icon">👤</span>
+              <input type="text" id="lastName" placeholder="Last name" required>
+            </div>
+          </div>
+        </div>
+
+        <label for="phone">Phone Number <span class="req">*</span></label>
+        <div class="input-group">
+          <span class="icon">📞</span>
+          <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <label for="signupEmail">Email Address <span class="req">*</span></label>
+        <div class="input-group">
+          <span class="icon">✉️</span>
+          <input type="email" id="signupEmail" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="studentClass">Class <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="icon">🎓</span>
+              <select id="studentClass" required>
+                <option value="" disabled selected>Select class</option>
+                <option>Class 1</option>
+                <option>Class 2</option>
+                <option>Class 3</option>
+                <option>Class 4</option>
+                <option>Class 5</option>
+                <option>Class 6</option>
+                <option>Class 7</option>
+                <option>Class 8</option>
+                <option>Class 9</option>
+                <option>Class 10</option>
+                <option>Class 11</option>
+                <option>Class 12</option>
+                <option>IIT-JEE Foundation</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="mode">Learning Mode <span class="req">*</span></label>
+            <div class="input-group">
+              <span class="icon">💻</span>
+              <select id="mode" required>
+                <option value="" disabled selected>Select mode</option>
+                <option>Online</option>
+                <option>Offline</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <label for="signupPass">Password <span class="req">*</span></label>
+        <div class="input-group">
+          <span class="icon">🔒</span>
+          <input type="password" id="signupPass" placeholder="Minimum 6 characters" required minlength="6">
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <p class="strength-label" id="strengthLabel"></p>
+
+        <label for="confirmPass">Confirm Password <span class="req">*</span></label>
+        <div class="input-group">
+          <span class="icon">🔒</span>
+          <input type="password" id="confirmPass" placeholder="Re-enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block mt-20" id="submitBtn">
+          Create Account
+        </button>
+
+        <p id="signupMsg"></p>
+      </form>
+
+      <div class="divider">Already have an account?</div>
+      <a href="login.html" class="btn btn-outline btn-block">Login Here</a>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-box" id="successBox">
+      <div class="big-icon">🎉</div>
+      <h3>Account Created!</h3>
+      <p class="muted">Welcome to SVS Academy, <strong id="successName"></strong>!<br>Your student account is ready.</p>
+      <a href="login.html" class="btn btn-primary mt-20" style="display:inline-block;">Go to Login</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/api-config.js"></script>
+<script>
+  // Password strength meter
+  document.getElementById('signupPass').addEventListener('input', function(){
+    const val = this.value;
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    let strength = 0;
+    if (val.length >= 6) strength++;
+    if (val.length >= 10) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+    const pct = (strength / 5) * 100;
+    fill.style.width = pct + '%';
+    if (strength <= 1) { fill.style.background = '#d33'; label.textContent = 'Weak'; }
+    else if (strength <= 3) { fill.style.background = '#f0a500'; label.textContent = 'Fair'; }
+    else { fill.style.background = '#1aa34a'; label.textContent = 'Strong'; }
+  });
+
+  // Signup form submit
+  document.getElementById('signupForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const msg = document.getElementById('signupMsg');
+    const btn = document.getElementById('submitBtn');
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName  = document.getElementById('lastName').value.trim();
+    const phone     = document.getElementById('phone').value.trim();
+    const email     = document.getElementById('signupEmail').value.trim();
+    const cls       = document.getElementById('studentClass').value;
+    const mode      = document.getElementById('mode').value;
+    const pass      = document.getElementById('signupPass').value;
+    const confirm   = document.getElementById('confirmPass').value;
+
+    // Validation
+    if (phone.length !== 10 || !/^\d{10}$/.test(phone)) {
+      showMsg('Please enter a valid 10-digit phone number.', 'error'); return;
+    }
+    if (pass !== confirm) {
+      showMsg('Passwords do not match. Please check and try again.', 'error'); return;
+    }
+    if (pass.length < 6) {
+      showMsg('Password must be at least 6 characters.', 'error'); return;
+    }
+
+    btn.textContent = 'Creating account…';
+    btn.disabled = true;
+    msg.style.display = 'none';
+
+    try {
+      // Create the student account via the Java backend (POST /api/auth/signup).
+      // The backend hashes the password (BCrypt) and stores the profile in the DB.
+      await api('/auth/signup', {
+        auth: false,
+        method: 'POST',
+        body: {
+          firstName, lastName, phone, email,
+          studentClass: cls,
+          mode,
+          password: pass
+        }
+      });
+
+      // Show success screen (student still has to log in on login.html, same as before)
+      document.getElementById('formSection').style.display = 'none';
+      const box = document.getElementById('successBox');
+      box.style.display = 'block';
+      document.getElementById('successName').textContent = firstName;
+
+    } catch (err) {
+      btn.textContent = 'Create Account';
+      btn.disabled = false;
+      showMsg(err.message || 'Something went wrong. Please try again.', 'error');
+    }
+  });
+
+  function showMsg(text, type){
+    const msg = document.getElementById('signupMsg');
+    msg.textContent = text;
+    msg.className = type;
+    msg.style.display = 'block';
+  }
+</script>
+</body>
+</html>

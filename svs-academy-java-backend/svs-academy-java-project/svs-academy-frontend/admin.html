@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | SVS Academy</title>
+<meta name="description" content="Admin dashboard for managing students, teachers, live classes, recordings and inquiries.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo"><span class="logo-badge">SV</span> SVS Academy Admin</a>
+    <div class="nav-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <a href="index.html" class="btn btn-outline">Exit Admin</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+
+  <section id="adminLoginSection" style="padding-top:30px;">
+    <div class="form-box">
+      <h3 class="text-center">🔒 Admin Login</h3>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Admin Email</label>
+        <input type="email" id="adminEmail" required>
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" required>
+        <button type="submit" class="btn btn-primary btn-block mt-20">Login</button>
+        <p id="adminLoginMsg" class="form-msg alert" style="display:none;margin-top:14px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="adminPanel" style="display:none;padding-top:30px;">
+    <div class="alert" id="accessDenied" style="display:none;">⛔ This account does not have admin access.</div>
+    <div id="panelContent">
+      <div class="dash-wrap card" style="padding:0;">
+        <aside class="sidebar">
+          <a href="#students" class="active">👨‍🎓 Students</a>
+          <a href="#loginActivity">🔑 Login Activity</a>
+          <a href="#teachers">👩‍🏫 Teachers</a>
+          <a href="#liveClasses">🎥 Live Classes</a>
+          <a href="#recordings">📼 Recordings</a>
+          <a href="#inquiries">📩 Inquiries</a>
+          <a href="#" id="adminLogoutBtn">🚪 Logout</a>
+        </aside>
+        <div class="dash-main">
+
+          <div class="grid grid-4">
+            <div class="stat-card"><div class="num" id="statStudents">–</div><p class="muted">Total Students</p></div>
+            <div class="stat-card"><div class="num" id="statTeachers">–</div><p class="muted">Teachers</p></div>
+            <div class="stat-card"><div class="num" id="statInquiries">–</div><p class="muted">New Inquiries</p></div>
+            <div class="stat-card"><div class="num" id="statLive">–</div><p class="muted">Live Classes Scheduled</p></div>
+          </div>
+
+          <!-- STUDENTS -->
+          <!-- Students are created via the public Sign Up page (signup.html), which calls
+               POST /api/auth/signup on the Java backend. This panel is read-only + delete,
+               and shows each student's login activity (who has logged in, and when). -->
+          <div class="card mt-20" id="students">
+            <h3>👨‍🎓 Students &amp; Login Activity</h3>
+            <p class="muted" style="font-size:.9rem;">New students sign up themselves from the Sign Up page. This table shows every registered student plus their most recent login.</p>
+            <table id="studentsTable">
+              <tr><th>Name</th><th>Class</th><th>Mode</th><th>Email</th><th>Phone</th><th>Signed Up</th><th>Last Login</th><th>Total Logins</th><th>Action</th></tr>
+            </table>
+          </div>
+
+          <!-- LOGIN ACTIVITY -->
+          <div class="card mt-20" id="loginActivity">
+            <h3>🔑 Login Activity (who has logged in to the site)</h3>
+            <p class="muted" style="font-size:.9rem;">Every login attempt, most recent first. Failed attempts (wrong password / unknown email) are shown too, in red.</p>
+            <table id="loginActivityTable">
+              <tr><th>Student</th><th>Email Used</th><th>Time</th><th>IP Address</th><th>Device / Browser</th><th>Result</th></tr>
+            </table>
+          </div>
+
+          <!-- TEACHERS -->
+          <div class="card mt-20" id="teachers">
+            <h3>👩‍🏫 Manage Teachers</h3>
+            <table id="teachersTable">
+              <tr><th>Name</th><th>Qualification</th><th>Action</th></tr>
+            </table>
+            <form id="teacherForm" class="mt-20">
+              <label for="tName">Name</label>
+              <input type="text" id="tName" required>
+              <label for="tQual">Qualification</label>
+              <input type="text" id="tQual" placeholder="e.g. M.Sc. Mathematics, MBA" required>
+              <button type="submit" class="btn btn-primary mt-20">+ Add Teacher</button>
+            </form>
+          </div>
+
+          <!-- LIVE CLASSES -->
+          <div class="card mt-20" id="liveClasses">
+            <h3>🎥 Schedule Live Class</h3>
+            <table id="liveTable">
+              <tr><th>Subject</th><th>Date</th><th>Time</th><th>Link</th><th>Action</th></tr>
+            </table>
+            <form id="liveForm" class="mt-20">
+              <label for="lvSubject">Subject</label>
+              <input type="text" id="lvSubject" required>
+              <label for="lvDate">Date</label>
+              <input type="date" id="lvDate" required>
+              <label for="lvTime">Time</label>
+              <input type="time" id="lvTime" required>
+              <label for="lvLink">Join Link (Zoom / Google Meet)</label>
+              <input type="url" id="lvLink" placeholder="https://meet.google.com/..." required>
+              <button type="submit" class="btn btn-primary mt-20">+ Add Live Class</button>
+            </form>
+          </div>
+
+          <!-- RECORDINGS -->
+          <div class="card mt-20" id="recordings">
+            <h3>📼 Add Recorded Class</h3>
+            <table id="recTable">
+              <tr><th>Subject</th><th>Title</th><th>Date</th><th>Link</th><th>Action</th></tr>
+            </table>
+            <form id="recForm" class="mt-20">
+              <label for="recSubject">Subject</label>
+              <input type="text" id="recSubject" required>
+              <label for="recTitle">Title</label>
+              <input type="text" id="recTitle" required>
+              <label for="recDate">Date</label>
+              <input type="date" id="recDate" required>
+              <label for="recLink">Video Link (YouTube unlisted / Drive)</label>
+              <input type="url" id="recLink" placeholder="https://youtu.be/..." required>
+              <button type="submit" class="btn btn-primary mt-20">+ Add Recording</button>
+            </form>
+          </div>
+
+          <!-- INQUIRIES -->
+          <div class="card mt-20" id="inquiries">
+            <h3>📩 View Inquiries</h3>
+            <table id="inquiriesTable">
+              <tr><th>Name</th><th>Phone</th><th>Course Interested</th><th>Status</th><th>Action</th></tr>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="footer-bottom">© 2026 SVS Academy Admin Panel.</div>
+</footer>
+
+<script src="js/api-config.js"></script>
+<script src="js/script.js"></script>
+<script>
+  const adminLoginSection = document.getElementById('adminLoginSection');
+  const adminPanel = document.getElementById('adminPanel');
+  const accessDenied = document.getElementById('accessDenied');
+  const panelContent = document.getElementById('panelContent');
+
+  document.getElementById('adminLoginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const email = document.getElementById('adminEmail').value.trim();
+    const pass = document.getElementById('adminPass').value;
+    const msgEl = document.getElementById('adminLoginMsg');
+    msgEl.style.display = 'none';
+    try {
+      // Calls the Java backend's admin login (separate table from students).
+      const authRes = await api('/auth/admin-login', { auth: false, method: 'POST', body: { email, password: pass } });
+      Session.save(authRes);
+      showPanel();
+    } catch (err) {
+      msgEl.textContent = "Login failed: " + err.message;
+      msgEl.style.display = 'block';
+      msgEl.style.color = '#d33';
+    }
+  });
+
+  document.getElementById('adminLogoutBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    Session.clear();
+    adminLoginSection.style.display = 'block';
+    adminPanel.style.display = 'none';
+  });
+
+  function showPanel(){
+    adminLoginSection.style.display = 'none';
+    adminPanel.style.display = 'block';
+    accessDenied.style.display = 'none';
+    panelContent.style.display = 'block';
+    loadAll();
+  }
+
+  // Restore session on refresh
+  if (Session.isLoggedIn() && Session.getRole() === 'ADMIN') {
+    showPanel();
+  }
+
+  function loadAll(){
+    loadStudents();
+    loadLoginActivity();
+    loadTeachers();
+    loadLive();
+    loadRecordings();
+    loadInquiries();
+    loadStats();
+  }
+
+  async function loadStats(){
+    try {
+      const stats = await api('/admin/stats');
+      document.getElementById('statStudents').textContent = stats.students;
+      document.getElementById('statTeachers').textContent = stats.teachers;
+      document.getElementById('statInquiries').textContent = stats.inquiries;
+      document.getElementById('statLive').textContent = stats.liveClasses;
+    } catch (err) { console.error(err); }
+  }
+
+  // ---------- STUDENTS + LOGIN INFO (GET /api/admin/students) ----------
+  async function loadStudents(){
+    const tbl = document.getElementById('studentsTable');
+    tbl.innerHTML = '<tr><th>Name</th><th>Class</th><th>Mode</th><th>Email</th><th>Phone</th><th>Signed Up</th><th>Last Login</th><th>Total Logins</th><th>Action</th></tr>';
+    try {
+      const students = await api('/admin/students');
+      students.forEach(s => {
+        tbl.innerHTML += `<tr>
+          <td>${s.name||''}</td>
+          <td>${s.studentClass||''}</td>
+          <td>${s.mode||''}</td>
+          <td>${s.email||''}</td>
+          <td>${s.phone||''}</td>
+          <td>${formatDate(s.createdAt)}</td>
+          <td>${s.lastLoginTime ? formatDate(s.lastLoginTime) + '<br><span class="muted" style="font-size:.8rem;">' + (s.lastLoginIp||'') + '</span>' : '<span class="muted">Never logged in</span>'}</td>
+          <td>${s.totalLogins}</td>
+          <td><a href="#" onclick="deleteStudent(${s.id});return false;">Delete</a></td>
+        </tr>`;
+      });
+    } catch (err) { console.error(err); }
+  }
+
+  async function deleteStudent(id){
+    if (!confirm('Delete this student? This also removes their login history.')) return;
+    await api('/admin/students/' + id, { method: 'DELETE' });
+    loadAll();
+  }
+
+  // ---------- LOGIN ACTIVITY (GET /api/admin/logins) — who has logged in ----------
+  async function loadLoginActivity(){
+    const tbl = document.getElementById('loginActivityTable');
+    tbl.innerHTML = '<tr><th>Student</th><th>Email Used</th><th>Time</th><th>IP Address</th><th>Device / Browser</th><th>Result</th></tr>';
+    try {
+      const logins = await api('/admin/logins');
+      if (!logins.length) {
+        tbl.innerHTML += '<tr><td colspan="6" class="muted">No login attempts recorded yet.</td></tr>';
+        return;
+      }
+      logins.forEach(l => {
+        const resultBadge = l.success
+          ? '<span style="color:#1aa34a;font-weight:600;">✔ Success</span>'
+          : '<span style="color:#d33;font-weight:600;">✘ Failed</span>';
+        tbl.innerHTML += `<tr>
+          <td>${l.studentName||'(unknown)'}</td>
+          <td>${l.studentEmail||''}</td>
+          <td>${formatDate(l.loginTime)}</td>
+          <td>${l.ipAddress||''}</td>
+          <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.userAgent||''}">${l.userAgent||''}</td>
+          <td>${resultBadge}</td>
+        </tr>`;
+      });
+    } catch (err) { console.error(err); }
+  }
+
+  function formatDate(iso){
+    if (!iso) return '';
+    const d = new Date(iso);
+    return d.toLocaleString();
+  }
+
+  // ---------- TEACHERS ----------
+  document.getElementById('teacherForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    await api('/admin/teachers', { method: 'POST', body: {
+      name: document.getElementById('tName').value.trim(),
+      qualification: document.getElementById('tQual').value.trim()
+    }});
+    this.reset();
+    loadTeachers();
+    loadStats();
+  });
+
+  async function loadTeachers(){
+    const tbl = document.getElementById('teachersTable');
+    tbl.innerHTML = '<tr><th>Name</th><th>Qualification</th><th>Action</th></tr>';
+    const teachers = await api('/admin/teachers');
+    teachers.forEach(t => {
+      tbl.innerHTML += `<tr><td>${t.name||''}</td><td>${t.qualification||''}</td><td><a href="#" onclick="deleteTeacher(${t.id});return false;">Delete</a></td></tr>`;
+    });
+  }
+
+  async function deleteTeacher(id){
+    if (!confirm('Delete this entry?')) return;
+    await api('/admin/teachers/' + id, { method: 'DELETE' });
+    loadTeachers();
+    loadStats();
+  }
+
+  // ---------- LIVE CLASSES ----------
+  document.getElementById('liveForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    await api('/admin/live-classes', { method: 'POST', body: {
+      subject: document.getElementById('lvSubject').value.trim(),
+      date: document.getElementById('lvDate').value,
+      time: document.getElementById('lvTime').value,
+      link: document.getElementById('lvLink').value.trim()
+    }});
+    this.reset();
+    loadLive();
+    loadStats();
+  });
+
+  async function loadLive(){
+    const tbl = document.getElementById('liveTable');
+    tbl.innerHTML = '<tr><th>Subject</th><th>Date</th><th>Time</th><th>Link</th><th>Action</th></tr>';
+    const classes = await api('/admin/live-classes');
+    classes.forEach(d => {
+      tbl.innerHTML += `<tr><td>${d.subject||''}</td><td>${d.date||''}</td><td>${d.time||''}</td><td><a href="${d.link}" target="_blank">Link</a></td><td><a href="#" onclick="deleteLive(${d.id});return false;">Delete</a></td></tr>`;
+    });
+  }
+
+  async function deleteLive(id){
+    if (!confirm('Delete this entry?')) return;
+    await api('/admin/live-classes/' + id, { method: 'DELETE' });
+    loadLive();
+    loadStats();
+  }
+
+  // ---------- RECORDINGS ----------
+  document.getElementById('recForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    await api('/admin/recordings', { method: 'POST', body: {
+      subject: document.getElementById('recSubject').value.trim(),
+      title: document.getElementById('recTitle').value.trim(),
+      date: document.getElementById('recDate').value,
+      link: document.getElementById('recLink').value.trim()
+    }});
+    this.reset();
+    loadRecordings();
+  });
+
+  async function loadRecordings(){
+    const tbl = document.getElementById('recTable');
+    tbl.innerHTML = '<tr><th>Subject</th><th>Title</th><th>Date</th><th>Link</th><th>Action</th></tr>';
+    const recordings = await api('/admin/recordings');
+    recordings.forEach(d => {
+      tbl.innerHTML += `<tr><td>${d.subject||''}</td><td>${d.title||''}</td><td>${d.date||''}</td><td><a href="${d.link}" target="_blank">Watch</a></td><td><a href="#" onclick="deleteRecording(${d.id});return false;">Delete</a></td></tr>`;
+    });
+  }
+
+  async function deleteRecording(id){
+    if (!confirm('Delete this entry?')) return;
+    await api('/admin/recordings/' + id, { method: 'DELETE' });
+    loadRecordings();
+  }
+
+  // ---------- INQUIRIES ----------
+  async function loadInquiries(){
+    const tbl = document.getElementById('inquiriesTable');
+    tbl.innerHTML = '<tr><th>Name</th><th>Phone</th><th>Course Interested</th><th>Status</th><th>Action</th></tr>';
+    const inquiries = await api('/admin/inquiries');
+    inquiries.forEach(d => {
+      tbl.innerHTML += `<tr><td>${d.name||''}</td><td>${d.phone||''}</td><td>${d.course||''}</td><td>${d.status||'New'}</td><td><a href="#" onclick="markContacted(${d.id});return false;">Mark Contacted</a> | <a href="#" onclick="deleteInquiry(${d.id});return false;">Delete</a></td></tr>`;
+    });
+  }
+
+  async function markContacted(id){
+    await api('/admin/inquiries/' + id + '/contacted', { method: 'PUT' });
+    loadInquiries();
+  }
+
+  async function deleteInquiry(id){
+    if (!confirm('Delete this entry?')) return;
+    await api('/admin/inquiries/' + id, { method: 'DELETE' });
+    loadInquiries();
+    loadStats();
+  }
+</script>
+</body>
+</html>

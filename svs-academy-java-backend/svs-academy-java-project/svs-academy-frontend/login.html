@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | SVS Academy</title>
+<meta name="description" content="Secure student login and dashboard for SVS Academy.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo"><span class="logo-badge">SV</span> SVS Academy</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Student Login</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <button class="hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+
+  <section id="loginSection" style="padding-bottom:0;">
+    <div class="form-box">
+      <h3 class="text-center">🔒 Student Login</h3>
+      <p class="muted text-center">Secure access to your live classes and recorded classes.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Registered Email</label>
+        <input type="email" id="loginEmail" name="loginEmail" required>
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" name="loginPass" required>
+        <button type="submit" class="btn btn-primary btn-block mt-20">Login</button>
+        <p id="loginMsg" class="form-msg alert" style="display:none;margin-top:14px;"></p>
+      </form>
+      <p class="muted text-center mt-20" style="font-size:.9rem;">Don't have an account? <a href="signup.html" style="font-weight:600;">Sign Up here</a></p>
+    </div>
+  </section>
+
+  <!-- Real student dashboard, shown after Firebase login -->
+  <section id="dashboardSection" style="display:none;">
+    <div class="section-title"><h2>Student <span>Dashboard</span></h2><p class="muted" id="welcomeMsg"></p></div>
+    <div class="dash-wrap card" style="padding:0;">
+      <aside class="sidebar">
+        <a href="#liveClasses" class="active">🎥 Live Classes</a>
+        <a href="#recordings">📼 Recorded Classes</a>
+        <a href="#" id="logoutBtn">🚪 Logout</a>
+      </aside>
+      <div class="dash-main">
+
+        <div class="card mt-20" id="liveClasses">
+          <h3>🎥 Upcoming Live Classes</h3>
+          <table id="liveClassesTable">
+            <tr><th>Subject</th><th>Date</th><th>Time</th><th>Join</th></tr>
+            <tr><td colspan="4" class="muted">Loading…</td></tr>
+          </table>
+        </div>
+
+        <div class="card mt-20" id="recordings">
+          <h3>📼 Recorded Classes</h3>
+          <table id="recordingsTable">
+            <tr><th>Subject</th><th>Title</th><th>Date</th><th>Watch</th></tr>
+            <tr><td colspan="4" class="muted">Loading…</td></tr>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="footer-bottom">© 2026 SVS Academy. All rights reserved.</div>
+</footer>
+
+<script src="js/api-config.js"></script>
+<script src="js/script.js"></script>
+<script>
+  const loginForm = document.getElementById('loginForm');
+  const loginMsg = document.getElementById('loginMsg');
+  const loginSection = document.getElementById('loginSection');
+  const dashboardSection = document.getElementById('dashboardSection');
+
+  loginForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    loginMsg.style.display = 'none';
+    try {
+      // Calls the Java backend. On success it also writes a row into
+      // login_history (visible to the admin) even though this call doesn't show that to the student.
+      const authRes = await api('/auth/login', { auth: false, method: 'POST', body: { email, password: pass } });
+      Session.save(authRes);
+      showDashboard();
+    } catch (err) {
+      loginMsg.textContent = "Login failed: " + err.message;
+      loginMsg.style.display = 'block';
+      loginMsg.style.color = '#d33';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    Session.clear();
+    loginSection.style.display = 'block';
+    dashboardSection.style.display = 'none';
+  });
+
+  function showDashboard(){
+    loginSection.style.display = 'none';
+    dashboardSection.style.display = 'block';
+    document.getElementById('welcomeMsg').textContent = "Welcome back, " + Session.getName();
+    loadLiveClasses();
+    loadRecordings();
+  }
+
+  // Restore session on page load/refresh
+  if (Session.isLoggedIn() && Session.getRole() === 'STUDENT') {
+    showDashboard();
+  }
+
+  async function loadLiveClasses(){
+    const tbl = document.getElementById('liveClassesTable');
+    tbl.innerHTML = '<tr><th>Subject</th><th>Date</th><th>Time</th><th>Join</th></tr>';
+    try {
+      const classes = await api('/student/live-classes');
+      if (!classes.length) {
+        tbl.innerHTML += '<tr><td colspan="4" class="muted">No live classes scheduled right now.</td></tr>';
+        return;
+      }
+      classes.forEach(d => {
+        tbl.innerHTML += `<tr><td>${d.subject||''}</td><td>${d.date||''}</td><td>${d.time||''}</td><td><a href="${d.link||'#'}" target="_blank" class="btn btn-primary" style="padding:4px 14px;">Join</a></td></tr>`;
+      });
+    } catch (err) {
+      tbl.innerHTML += '<tr><td colspan="4" class="muted">Could not load live classes.</td></tr>';
+      console.error(err);
+    }
+  }
+
+  async function loadRecordings(){
+    const tbl = document.getElementById('recordingsTable');
+    tbl.innerHTML = '<tr><th>Subject</th><th>Title</th><th>Date</th><th>Watch</th></tr>';
+    try {
+      const recordings = await api('/student/recordings');
+      if (!recordings.length) {
+        tbl.innerHTML += '<tr><td colspan="4" class="muted">No recordings available yet.</td></tr>';
+        return;
+      }
+      recordings.forEach(d => {
+        tbl.innerHTML += `<tr><td>${d.subject||''}</td><td>${d.title||''}</td><td>${d.date||''}</td><td><a href="${d.link||'#'}" target="_blank" class="btn btn-outline" style="padding:4px 14px;">Watch</a></td></tr>`;
+      });
+    } catch (err) {
+      tbl.innerHTML += '<tr><td colspan="4" class="muted">Could not load recordings.</td></tr>';
+      console.error(err);
+    }
+  }
+</script>
+</body>
+</html>
